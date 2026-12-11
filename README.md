@@ -6,6 +6,25 @@ An agentic **Skill + Python pipeline** for turning hand-drawn 2D rough animation
 
 ---
 
+## Live 1:1 Rhythm-Locked Demo / 實機 1:1 同步對比演示
+
+![Original Draft vs Sonny Boy x Ping Pong v2](assets/demo_side_by_side.gif)
+
+### Compressed Video Demos & Narrated Tutorial / 輕量示範影片與完整教學
+
+| Media | Style / Description | Size | Link |
+|---|---|---|---|
+| **Full Workflow Tutorial (中文旁白教學)** | 84s AI auto-edited motion-graphics tutorial with narration, subtitles & live showcase | `3.50 MB` | [workflow_tutorial_zh.mp4](assets/workflow_tutorial_zh.mp4) |
+| **Sonny Boy × Ping Pong v2 (Full)** | Flat-cel clean ink + 2-color abstract BG + synced battle SFX (`22 fps`) | `0.92 MB` | [demo_sonnyboy_v2_full.mp4](assets/demo_sonnyboy_v2_full.mp4) |
+| **Sonny Boy × Ping Pong v2 (1:1 Compare)** | Side-by-side sync verification against original rough draft | `0.87 MB` | [demo_sonnyboy_v2_side_by_side.mp4](assets/demo_sonnyboy_v2_side_by_side.mp4) |
+| **JJK / MAPPA v1 (Style Contrast)** | Shaded dramatic anime composite (contrast against flat-cel v2) | `1.50 MB` | [demo_jjk_v1_full.mp4](assets/demo_jjk_v1_full.mp4) |
+| **Sample Input Rough Draft (`1.mp4`)** | Original 9.45s `11 fps` 104-frame rough sakuga animation draft | `0.55 MB` | [demo_original_draft.mp4](assets/demo_original_draft.mp4) |
+
+> **Tutorial Preview Sheet / 教學影片 9 鏡總覽：**
+> ![Workflow Tutorial Preview](assets/tutorial_preview.jpg)
+
+---
+
 ## Why This Workflow? / 為什麼需要這套工作流？
 
 - **Why single-image I2V fails on rough animation:** Feeding 1 keyframe to an Image-to-Video model throws away the animator's hand-drawn timing, arcs, and cuts.
@@ -15,7 +34,7 @@ An agentic **Skill + Python pipeline** for turning hand-drawn 2D rough animation
   2. **2×2 Same-Canvas Multi-Frame Cel Painting:** Packs 4 keyframes into a single native `16:9` (`1920×1080`) 2×2 grid so spatial self-attention acts as pseudo-temporal attention — locking character design, ink weight, and flat palette across frames (supports optional **1-frame overlapping sliding window** for cross-batch continuity).
   3. **Layered Flat-Cel Separation (*Sonny Boy* × *Ping Pong* aesthetic):** Separates static **BG** (2-color abstract city/sky, 0% flicker), clean-line **FG Cel**, and crisp flat-color **VFX** (zero muddy AI gradients).
   4. **Code-as-Timeline Compositing (`11 fps → 22 fps`):** Keeps animator's on-twos cel timing while running camera shakes, punch-zooms, double-beat black/white impact frames, Ma silence holds, and procedural frame-locked battle SFX at 2× frame rate.
-  5. **Closed-Loop Visual QA:** Generates both full-screen `720p` and `1:1` side-by-side sync verification MP4s for automated inspection and targeted frame fixes.
+  5. **Closed-Loop Visual QA:** Generates both full-screen and `1:1` side-by-side sync verification MP4s for automated inspection and targeted frame fixes.
 
 ---
 
@@ -33,13 +52,18 @@ flowchart LR
 
 ---
 
-## Showcase / 實測範例（*Sonny Boy* × *Ping Pong* Flat-Cel Style）
+## Visual Breakdown / 各階段視覺素材
 
-### 2×2 Same-Canvas Multi-Frame Clean-Up (Batch 1)
+### Stage 1 — 18-Cut Storyboard Analysis (`104 frames`)
+![18-Cut Storyboard Analysis](assets/storyboard_18cuts.jpg)
+
+### Stage 2 — 2×2 Same-Canvas Multi-Frame Clean-Up (`Batch 1`)
 ![2x2 Same-Canvas Clean-Up](assets/batch1_sonnyboy.jpg)
 
-### 24 Auto-Sliced Consistent Keyframes Across 18 Cuts
-![24 Sliced Keyframes](assets/sonnyboy_24frames.png)
+### Stage 3 — Spotless Clean BG Plate (`0% Flicker`) & 24 Auto-Sliced Keyframes
+![Spotless Clean BG Plate](assets/sonnyboy_clean_bg.jpg)
+
+![24 Sliced Keyframes](assets/sonnyboy_24frames.jpg)
 
 ---
 
@@ -50,8 +74,17 @@ animation-ai-automation-workflow/
 ├── README.md
 ├── requirements.txt
 ├── assets/
-│   ├── batch1_sonnyboy.jpg
-│   └── sonnyboy_24frames.png
+│   ├── demo_side_by_side.gif             # Auto-playing README comparison GIF (2.0 MB)
+│   ├── workflow_tutorial_zh.mp4          # Narrated 84s workflow tutorial (3.5 MB)
+│   ├── demo_sonnyboy_v2_full.mp4         # Flat-cel final demo with SFX (0.9 MB)
+│   ├── demo_sonnyboy_v2_side_by_side.mp4 # 1:1 comparison demo with SFX (0.9 MB)
+│   ├── demo_jjk_v1_full.mp4              # Shaded style contrast demo (1.5 MB)
+│   ├── demo_original_draft.mp4           # Sample rough draft input (0.5 MB)
+│   ├── batch1_sonnyboy.jpg               # 2×2 same-canvas sample (56 KB)
+│   ├── sonnyboy_clean_bg.jpg             # Spotless BG plate (14 KB)
+│   ├── sonnyboy_24frames.jpg             # All 24 sliced keyframes (234 KB)
+│   ├── storyboard_18cuts.jpg             # 18-cut analysis board (240 KB)
+│   └── tutorial_preview.jpg              # Tutorial 9-panel preview (191 KB)
 └── skills/
     └── sakuga-draft-to-mp4/
         ├── SKILL.md                      # Main Agent Skill instructions
@@ -86,16 +119,16 @@ Copy-Item -Recurse -Force ".\skills\sakuga-draft-to-mp4" "$HOME\.gemini\config\s
 
 ---
 
-## Standalone CLI Usage / 獨立指令用法
+## Quick Test with Included Sample Draft / 使用內附樣本草稿實測
 
 ```bash
-# 1. Analyze rough draft MP4 frame-by-frame
+# 1. Analyze sample rough draft MP4 frame-by-frame
 python skills/sakuga-draft-to-mp4/scripts/analyze_draft.py \
-  --video draft.mp4 --out ./work/analysis
+  --video assets/demo_original_draft.mp4 --out ./work/analysis
 
 # 2. Build 16:9 2x2 keyframe grids (add --overlap for 1-frame sliding-window anchor)
 python skills/sakuga-draft-to-mp4/scripts/build_2x2_batches.py \
-  --video draft.mp4 --out ./work/batches --auto-count 24 --overlap
+  --video assets/demo_original_draft.mp4 --out ./work/batches --auto-count 24 --overlap
 
 # 3. Paint grids using prompts in skills/sakuga-draft-to-mp4/references/prompt-templates.md
 #    then slice each returned 2x2 grid into 1280x720 frames:
@@ -105,7 +138,7 @@ python skills/sakuga-draft-to-mp4/scripts/slice_batches.py \
 
 # 4. Composite full 720p MP4 + 1:1 side-by-side sync verification MP4 with procedural SFX
 python skills/sakuga-draft-to-mp4/scripts/composite_sakuga.py \
-  --video draft.mp4 \
+  --video assets/demo_original_draft.mp4 \
   --sliced-dir ./work/sliced_frames \
   --out-dir ./work/output
 ```

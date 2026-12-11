@@ -3,5 +3,6 @@ __pycache__/
 .env
 *.wav
 *.mp4
+!assets/*.mp4
 work_dir/
 output/
