@@ -31,9 +31,9 @@ An agentic **Skill + Python pipeline** for turning hand-drawn 2D rough animation
 - **Why raw V2V fails on minimalist drafts:** Fast sakuga drafts pack 15–20+ cuts and 1-frame impact frames into <10 seconds; sparse video sampling misses 90% of the choreography.
 - **How this workflow solves both:**
   1. **Frame-by-Frame Extraction:** Analyzes every single unique drawing, cut point, color-coded VFX cue, and Black Impact Frame.
-  2. **2×2 Same-Canvas Multi-Frame Cel Painting:** Packs 4 keyframes into a single native `16:9` (`1920×1080`) 2×2 grid so spatial self-attention acts as pseudo-temporal attention — locking character design, ink weight, and flat palette across frames (supports optional **1-frame overlapping sliding window** for cross-batch continuity).
-  3. **Layered Flat-Cel Separation (*Sonny Boy* × *Ping Pong* aesthetic):** Separates static **BG** (2-color abstract city/sky, 0% flicker), clean-line **FG Cel**, and crisp flat-color **VFX** (zero muddy AI gradients).
-  4. **Code-as-Timeline Compositing (`11 fps → 22 fps`):** Keeps animator's on-twos cel timing while running camera shakes, punch-zooms, double-beat black/white impact frames, Ma silence holds, and procedural frame-locked battle SFX at 2× frame rate.
+  2. **2×2 Same-Canvas Multi-Frame Cel Painting & Sharp Tapered VFX Rule:** Packs 4 keyframes into a single native `16:9` (`1920×1080`) 2×2 grid so spatial self-attention acts as pseudo-temporal attention — locking character design, ink weight, and flat palette across frames (supports cascade Batch-1 locking & optional **1-frame overlapping sliding window**). **VFX Rule:** Never trace blunt/rounded rough hand-drawn VFX strokes literally — follow the draft's trajectory and timing while rendering razor-sharp, tapered anime slashes, lightning, and bursts.
+  3. **Layered Flat-Cel Separation & Multi-City Brightness Tiering:** Auto-detects pure background/city frames in the draft, paints them once as `0%`-flicker plates (supporting both **High-Contrast Near-Black Charcoal Grey** and ***Sonny Boy* × *Ping Pong* Pale Sky** aesthetics), extracts watertight `RGBA` character cels via **border-seeded BFS flood-fill + chromatic guard** (`extract_rgba_cels.py`), and applies brightness-tiered darkening (`85%` establishing → `38–46%` behind action → `20–26%` peak clash) + 2.5D camera tracking.
+  4. **Code-as-Timeline Compositing (`2×` Camera Frequency):** Keeps animator's on-twos cel timing while running camera shakes, punch-zooms, double-beat black/cream impact frames, Ma silence holds, and procedural frame-locked battle SFX at 2× frame rate.
   5. **Closed-Loop Visual QA:** Generates both full-screen and `1:1` side-by-side sync verification MP4s for automated inspection and targeted frame fixes.
 
 ---
@@ -94,6 +94,7 @@ animation-ai-automation-workflow/
             ├── analyze_draft.py          # Frame-by-frame analysis & contact sheet generator
             ├── build_2x2_batches.py      # 16:9 2×2 batch grid builder (--overlap supported)
             ├── slice_batches.py          # Automated 2×2 grid slicer to 1280×720 PNGs
+            ├── extract_rgba_cels.py      # Watertight border-BFS + chromatic RGBA cel extractor
             └── composite_sakuga.py       # Rhythm-locked 2x-camera compositor + procedural SFX
 ```
 
