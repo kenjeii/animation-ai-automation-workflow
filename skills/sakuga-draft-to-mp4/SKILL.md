@@ -23,13 +23,17 @@ Transform a hand-drawn rough animation draft (`.mp4`) into a polished 2D anime `
 
 ## Core Art & VFX Rules (Always Apply)
 
-1. **Sharp Tapered VFX Rule (Do NOT Trace Blunt Draft VFX Literally):**
-   - Hand-drawn rough animation VFX strokes (slashes, lightning, energy bursts, speed trails) are often blunt, rounded, or loose.
-   - **Never trace blunt/rounded VFX lines 1:1 literally.** Treat the draft VFX strictly as **trajectory, direction, screen-zone, and timing guidance**, and render **razor-sharp, tapered, kinetic anime VFX** as they naturally should look (clean tapering tips, crisp ink borders, authentic energy breakup).
+1. **50/50 Balanced VFX Rule & Sakuga Geometric Impact Vocabulary:**
+   - Do **not** trace accidental blunt/rounded draft brush tips literally, AND do **not** over-soften VFX into overly tame/polished ribbons.
+   - Strike a **50% / 50% compromise**: give **50% weight to the animator's raw hand-drawn draft VFX** (preserving the bold jagged silhouette, chunky directional energy mass, and aggressive sakuga punch) and **50% weight to natural anime sharpening** (hard-edged flat color blocks, razor-sharp tapered leading tips, crisp black ink borders, zero soft blur/glow).
+   - **Signature Sakuga Impact Motifs:** Actively build VFX, shockwaves, and impact frames out of **tapered kinetic ink lines (線條)**, **sharp angular triangular wedges/contours (三角形輪廓)**, and **tiny crisp cubic/rectangular debris & spark blocks (細小的方塊 — Yutapon-style cubes)** rather than soft round particles or airbrush smoke.
    - Keep **character poses, screen positions, camera angles, and timing** 1:1 locked to the draft.
 2. **Flat-Cel Anti-AI-Plastic Discipline:**
    - Default to crisp black ink outlines + **100% flat solid cel color fills** (*Sonny Boy* / *Ping Pong* / Science SARU aesthetic) — zero soft airbrush gradients, zero glossy 3D shading, zero muddy volumetric smoke.
-3. **Single Unified Project Context (`PROJECT_SETUP.md`):**
+3. **Smart Selective In-Betweening Rule (Long Holds & Missing Transitions):**
+   - Animators often use long static holds (e.g., `6–12f+` on one drawing) or sparse jumps in rough drafts to save drawing time.
+   - Distinguish **intentional dramatic Ma pauses** (brief 2–4f tension freezes before an impact/detonation — keep crisp & still) from **draft shortcut holds / large pose gaps** that visibly need higher frame rate. When a long hold or large motion gap clearly benefits from extra drawings (coat/hair wind flutter, energy buildup, or a missing transition pose), proactively generate selective in-between keyframes while preserving the exact total shot duration and cut timings.
+4. **Single Unified Project Context (`PROJECT_SETUP.md`):**
    - Store the locked color hex palette, character mappings, frame-by-frame timeline, and batch plan in one `PROJECT_SETUP.md` file inside the project folder so multi-part continuations stay 100% consistent.
 
 ## Prerequisites
@@ -44,7 +48,7 @@ Do **not** rely on 1 fps video sampling — fast sakuga drafts pack 10–20+ cut
 
 1. Run [analyze_draft.py](./scripts/analyze_draft.py):
    ```powershell
-   python <skill_dir>\scripts\analyze_draft.py --video "<draft.mp4>" --out "<work_dir>/analysis"
+   python C:\Users\a2500\.gemini\config\skills\sakuga-draft-to-mp4\scripts\analyze_draft.py --video "<draft.mp4>" --out "<work_dir>/analysis"
    ```
 2. Visually inspect all generated `sheet_*.png` contact sheets via `read_file`.
 3. Explicitly identify:
@@ -63,14 +67,14 @@ Packing **4 keyframes into one native 16:9 (`1920×1080`) 2×2 grid** forces the
    - For long continuous cuts, optionally enable **Overlapping Sliding Window (`--overlap`)** where the previous batch's last finished frame sits in the top-left slot as a locked anchor.
 2. Run [build_2x2_batches.py](./scripts/build_2x2_batches.py) with your selected frame groups:
    ```powershell
-   python <skill_dir>\scripts\build_2x2_batches.py --video "<draft.mp4>" --out "<work_dir>/batches" --batches-json "<batches.json>"
+   python C:\Users\a2500\.gemini\config\skills\sakuga-draft-to-mp4\scripts\build_2x2_batches.py --video "<draft.mp4>" --out "<work_dir>/batches" --batches-json "<batches.json>"
    ```
 3. Use [prompt-templates.md](./references/prompt-templates.md) for all generation prompts (always including the **Sharp Tapered VFX Rule**).
 
 ### Stage 3: Auto-Slicing, Watertight RGBA Cel Matting & Clean BG Plates
 1. Slice every returned 2×2 grid into clean `1280×720` frames (trimming the central dividing cross) via [slice_batches.py](./scripts/slice_batches.py):
    ```powershell
-   python <skill_dir>\scripts\slice_batches.py --layout "<work_dir>/batches/batch_layout.json" --batch "<batch_name>" --image "<generated_grid.jpg>" --out "<work_dir>/sliced_frames"
+   python C:\Users\a2500\.gemini\config\skills\sakuga-draft-to-mp4\scripts\slice_batches.py --layout "<work_dir>/batches/batch_layout.json" --batch "<batch_name>" --image "<generated_grid.jpg>" --out "<work_dir>/sliced_frames"
    ```
 2. **Watertight RGBA Foreground Extraction (for Multi-City / Dynamic BG Layering):**
    - Paint character cels on a 100% uniform flat void (`#16181D` or warm olive `#2E2C1F`).
@@ -78,14 +82,15 @@ Packing **4 keyframes into one native 16:9 (`1920×1080`) 2×2 grid** forces the
    - Avoid naive single-pixel `ImageDraw.floodfill` or even-count pixel medians where moving characters overlap.
 3. **Validation:** Inspect the sliced contact sheet, `rgba_cutout_qa.png`, and Clean BG Plate(s) via `read_file` before compositing.
 
-### Stage 4: Rhythm-Locked Code-as-Timeline Compositing & Synced SFX
+### Stage 4: Rhythm-Locked Code-as-Timeline Compositing (Silent by Default)
 Run [composite_sakuga.py](./scripts/composite_sakuga.py) (or a project-specific compositor script) to produce a full-screen 720p MP4, a 1:1 side-by-side sync MP4, and (for short <5s cuts) a `3×` looped side-by-side preview MP4.
 
 Key compositing principles:
+- **No Audio / SFX by Default (User Preference):** Do **NOT** synthesize or mux procedural SFX or voiceover by default—export **silent video-only MP4s** directly to save compute and avoid weak procedural audio, unless the user explicitly asks for audio.
 - **On-Twos Cel over On-Ones Camera (`FPS_OUT = 2 × FPS_SRC`):** Every original draft frame maps to 2 output frames so the animator's exact timing is untouched while camera shakes, punch-zooms, and double-beat impact flashes run smoothly at 2× frame rate.
 - **Brightness-Tiered Multi-City Backgrounds + 2.5D Tracking:** Keep establishing city shots at `80%–88%` brightness, darken BG plates to `38%–46%` behind character action so foregrounds pop cleanly, and dip to `20%–26%` during peak clashes/explosions; apply smooth eased 2.5D camera pan/tilt across wide city plates during aerial dodges & zig-zag dashes (`0%` background flicker).
 - **Clean Draft VFX Thresholding (When Bridging Unpainted Interstitials):** On dark-grey drafts with brown-red character fills, threshold bright attack rays strictly (`R > 175` and `R - max(G,B) > 95`) so character body fills are never misclassified as slash VFX.
-- **Programmatic Ma Silence & Double-Beat Impact Frames:** Pair `0.12s–0.36s` dead-silence Ma holds with 2-subframe impact frames (`sub_i = 0` pitch-black `#0A0A0C` + crisp bright star/bolts; `sub_i = 1` pale cream `#EFE2A6` inverted flash) synced to sub-bass drops and metallic katana rings.
+- **Programmatic Ma Holds & Double-Beat Impact Frames:** Pair `0.12s–0.36s` visual Ma holds with 2-subframe impact frames (`sub_i = 0` pitch-black `#0A0A0C` + crisp bright star/bolts; `sub_i = 1` pale cream `#EFE2A6` inverted flash).
 
 ### Stage 5: Mandatory Visual Auto-QA Loop
 Never deliver without inspecting the rendered outputs:

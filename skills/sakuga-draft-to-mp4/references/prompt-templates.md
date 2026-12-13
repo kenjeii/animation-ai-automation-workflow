@@ -1,7 +1,7 @@
 # Prompt Templates for 2×2 Same-Canvas Cel Clean-Up
 
-> **Universal VFX Rendering Clause (Include in ALL VFX Prompts):**
-> *"For all energy effects (slashes, lightning, speed trails, bursts), treat the rough draft strokes strictly as trajectory, direction, and screen-zone guidance — do NOT literally copy blunt or rounded hand-drawn stroke ends; render razor-sharp, tapered, kinetic anime VFX with crisp ink outlines as they naturally should look!"*
+> **Universal 50/50 Balanced VFX & Geometric Impact Clause (Include in ALL VFX Prompts):**
+> *"For all energy effects and impacts (slashes, lightning, speed trails, bursts), use a 50/50 balance: give 50% weight to the animator's raw hand-drawn draft VFX (preserving the bold, aggressive, jagged hand-drawn silhouette and chunky energy mass — do NOT soften or smooth them into tame generic ribbons) and 50% weight to natural anime sharpening (hard-edged flat cel fills, crisp black ink outlines, zero soft glow). Build impact bursts and energy breakup explicitly from classic 2D sakuga geometric motifs: fierce tapered kinetic ink lines, razor-sharp angular triangular contours/wedges, and tiny crisp cubic/rectangular debris & spark blocks (Yutapon-style flat squares/cubes)."*
 
 ---
 
