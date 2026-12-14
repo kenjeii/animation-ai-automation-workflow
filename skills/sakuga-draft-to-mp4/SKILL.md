@@ -122,38 +122,39 @@ Never deliver without inspecting the rendered outputs:
 - Choose **Path B (Muse Video)** for longer cinematic/atmospheric multi-act drafts (`10s–20s+`), flowing transformations (robes, hair, smoke, golden lightning), or when built-in Gemini image quota is cooling down.
 - Do **NOT** use Muse's browser screenshot tool to capture `2×2` image grids for Path A compositing (browser screenshots cap at `1024×576`, reducing each quadrant to `~440×248`!). Use Muse specifically for **character/style concept exploration** OR **Path B native video generation**.
 
-### Stage B1: Draft Analysis & 10-Second Rhythm Chunking
+### Stage B1: Draft Analysis & Native 720p Square-Pixel 10-Second Rhythm Chunking
 Muse AI has a **10-second single-clip video generation limit**. Never feed a 20s+ draft into a single 10s generation (Muse will compress and drop entire acts!).
 1. Run `analyze_draft.py` (Stage 1) to map every exact cut timestamp (`0.0s`, `0.7s`, `2.4s`, etc.).
-2. Split the original rough draft MP4 into lightweight **10.0-second rhythm reference MP4s** (`480p`, `~450–800 KB` each, `-an`) aligned cleanly to Act boundaries:
+2. **TRUE 16:9 SQUARE-PIXEL CHUNKING (Anti-4:3 Stretch Rule):** **NEVER** downscale rhythm chunks to `854×480` (which creates non-square `SAR 1280:1281` and causes Muse to vertically stretch / horizontally squish characters like `4:3` inside `16:9`!). Always encode lightweight **native `1280×720` square-pixel (`SAR 1:1 / DAR 16:9`)** rhythm chunks (`-crf 27`, `~0.7–1.7 MB` each, `-an`) aligned cleanly to Act boundaries:
    ```powershell
-   ffmpeg -y -ss 0 -i draft.mp4 -t 10.0 -vf scale=854:480 -c:v libx264 -crf 23 -pix_fmt yuv420p -an rhythm_partA_0_to_10s.mp4
-   ffmpeg -y -ss 10.53 -i draft.mp4 -t 10.0 -vf scale=854:480 -c:v libx264 -crf 23 -pix_fmt yuv420p -an rhythm_partB_10_to_21s.mp4
+   ffmpeg -y -ss 0 -t 10.0 -i draft.mp4 -vf "scale=1280:720,setsar=1,setdar=16/9" -c:v libx264 -crf 27 -preset fast -pix_fmt yuv420p -an rhythm_partA_720p.mp4
+   ffmpeg -y -ss 10.25 -t 10.0 -i draft.mp4 -vf "scale=1280:720,setsar=1,setdar=16/9" -c:v libx264 -crf 27 -preset fast -pix_fmt yuv420p -an rhythm_partB_720p.mp4
    ```
 
-### Stage B2: Build a Mandatory Per-Message 4-Panel Master Character & Style Lock Sheet
+### Stage B2: Build a Mandatory Per-Message 4-Panel Pure Flat-Cel Master Lock Sheet (`1920×1080`)
 > [!CAUTION]
-> **CRITICAL MUSE MEMORY RULE:** Muse's video generator **ONLY conditions reliably on files attached inside THAT SPECIFIC MESSAGE** — if you upload ONLY `rhythm_partA.mp4`, Muse will forget your character's face/outfit from earlier turns and drift off-style!
+> **CRITICAL MUSE MEMORY & STYLE-HYGIENE RULES:**
+> 1. **Per-Message Attachment Rule:** Muse's video generator **ONLY conditions reliably on files attached inside THAT SPECIFIC MESSAGE** — if you upload ONLY `rhythm_partX_720p.mp4`, Muse will forget character appearances and drift off-style!
+> 2. **Pure Flat-Cel Reference Hygiene (ZERO Shaded Manga/Anime Pollution):** **NEVER** place heavily shaded/crosshatched manga art, watercolor illustrations, or glossy MAPPA screenshots into the Master Lock Sheet — even one shaded reference triggers Muse to abandon flat-cel and hallucinate airbrush shading, clouds, lens bloom, and realistic roof tiles! Always use **100% pure flat-cel character refs** (e.g., previously approved flat-cel frames from the project).
+> 3. **Wide 16:9 Natural Proportions (Anti-4:3 Stretch):** Avoid tall narrow standing sheets squeezed into skinny vertical boxes; present character references in natural wide `16:9` framing with broad shoulders and natural anime head-to-body proportions.
+> 4. **Clean Thread Rule:** If an existing Muse thread has accumulated off-style/shaded generations (clouds, roof tiles, invented cinematography), **ALWAYS start a brand-new Muse thread (`https://muse.ai/`)** — Muse's agentic planner strongly reuses prior generations in the same thread!
 
-For **EACH** 10-second chunk (`Part A`, `Part B`, ...), assemble **ONE** high-res (`1920×1152`) labeled 4-panel Master Lock Sheet (`partX_master_ref.png`) containing:
-- **For Part A (`partA_master_ref.png`):**
-  1. Official Character Reference Sheet (exact face, hair, stubble, outfit colors)
-  2. Hero Close-Up Style Anchor (e.g., ultra-fine theatrical eye/face reference)
-  3. Primary Environment/Void Anchor (`#0A0B0E` obsidian void + flat-cel framing)
-  4. Key Transformation / Alternate Form Anchor (e.g., Awakened Golden-Lightning Robe form)
-- **For Part B+ (`partB_master_ref.png` — Seamless Cross-Chunk Continuity!):**
-  1. **Final Frame (`ffmpeg -sseof -0.25 -vframes 1`) extracted from the approved Part A native MP4!** *(Locks 100% continuity between Part A and Part B!)*
-  2. VFX / Climax Style Anchor (e.g., geometric golden lightning shatter)
-  3. All Active Character References (Hero + Opponent side-by-side)
-  4. Crucial Forced-Perspective / Staging Blueprint from the original draft
+For **EACH** 10-second chunk (`Part A`, `Part B`, ...), assemble **ONE** `1920×1080` labeled 4-panel Master Lock Sheet (`partX_flatcel_lock.png`) containing:
+- **Panel 1 (Top-Left) — Hero Character ONLY (100% Flat-Cel, Wide 16:9 Proportions):** Clean flat-cel hero refs with exact hair/coat hex colors and explicit negative isolation (`ZERO opponent tattoos/hair color`).
+- **Panel 2 (Top-Right) — Opponent Character ONLY (100% Flat-Cel, Wide 16:9 Proportions):** Clean flat-cel opponent ref (NO crosshatched manga shading!).
+- **Panel 3 (Bottom-Left) — Flat-Cel Graphic Palette Swatches & Hard Anti-Bug Rules:** Solid color swatches (`#0A0B0E` pitch-black void, `#7A0000`/`#C40000` solid flat crimson, `#242426` flat dark-grey grounded blocks/floor, etc.) + explicit written bans on invented camera moves, 4:3 stretching, character bleed, realistic scenery, and frozen floating rocks.
+- **Panel 4 (Bottom-Right) — 2×2 Locked 1:1 Draft Camera Blueprint:** 4 actual raw frames extracted directly from `rhythm_partX_720p.mp4` labeled with timestamps so Muse visually traces the exact static cameras and minimalist graphic backgrounds (for **Part B+**, also reference Part A's approved flat-cel continuity!).
 
-### Stage B3: Browser Auto-Upload & Ultra-Strict Dual-Attachment Prompting
-1. Stage **BOTH** `partX_master_ref.png` AND `rhythm_partX.mp4` into `<Artifact Directory Path>/browser_sandbox/uploads/` (bundling into 2 files minimizes host upload confirmations!).
-2. Drive the open `https://muse.ai/` chat tab via the `browser` subagent (`Model: "flash"`), uploading **BOTH files together in the same message** and using the **Path B Muse Video Prompt Template** in [prompt-templates.md](./references/prompt-templates.md):
-   - Explicitly designate **Attachment 1 = 100% Mandatory Character Appearance & Art Style Lock** (forbidding style drift, 3D shading, or forgotten character traits).
-   - Explicitly designate **Attachment 2 = 100% Mandatory 1:1 Second-by-Second Rhythm, Cut Timing & Camera Perspective Blueprint**, listing exact timestamp beats (`0.0s–0.7s`, `0.7s–2.4s`, ...), color swaps, and forced-perspective staging.
-3. Wait patiently (`60–120s+`) until Muse renders the playable 10s `<video>` player.
+### Stage B3: Browser Auto-Upload & Strict 1:1 Rotoscope Dual-Attachment Prompting
+1. Stage **BOTH** `partX_flatcel_lock.png` AND `rhythm_partX_720p.mp4` into `<Artifact Directory Path>/browser_sandbox/uploads/` (bundling into 2 files per chunk minimizes host upload confirmations!).
+2. Drive `https://muse.ai/` via the `browser` subagent (`Model: "flash"`), uploading **BOTH files together in the same message** and using the **Path B Strict 1:1 Rotoscope & Flat-Cel Prompt Template** in [prompt-templates.md](./references/prompt-templates.md), enforcing **5 mandatory anti-drift locks**:
+   - **Lock #1 — ZERO Invented Cinematography (1:1 Rotoscope Mode):** Explicitly forbid Muse from acting as a "Creative Director" — NO invented camera pans, zooms, orbits, tilts, or extra close-up portraits! Every static camera, cut timestamp, screen X/Y position, and scale MUST copy `rhythm_partX_720p.mp4` 1:1.
+   - **Lock #2 — 100% Pure Flat-Cel (*Sonny Boy* / *Ping Pong*) & Zero Realistic Scenery:** Ultra-fine `#1A1C22` outlines + 100% flat solid cel fills. Explicitly ban MAPPA/TV-anime airbrush shading, gradients, 3D lighting, bloom, clouds, textured sky, Japanese roof tiles, and realistic buildings — keep the draft's exact abstract graphic backgrounds!
+   - **Lock #3 — True 16:9 Natural Proportions (NO 4:3 Stretch):** Enforce natural broad shoulders and head-to-body ratio matching native `1280×720` square pixels.
+   - **Lock #4 — Per-Shot Character Identity Isolation (ZERO Bleed):** For every timestamp range, explicitly state WHICH character is alone on screen (e.g., `3.90s–6.97s: KUSAKABE ONLY — dark-brown hair #2B1D14, 100% clean tan coat #B88954, ZERO tattoos/red hair`).
+   - **Lock #5 — Grounded Terrain & Kinetic Debris (ZERO Static Frozen Floating Rocks):** Dark-grey monolith blocks are **SOLID GROUNDED TERRAIN RIDGES** anchored cleanly to the bottom of the frame; empty POV floors stay **100% clean**; shattered shards MUST move with fast kinetic motion, NEVER hovering frozen stationary in mid-air.
+3. Wait patiently (`2–5 min`) until Muse renders the playable 10s `<video>` player.
 
 ### Stage B4: Visual Inspection, Native Saving & Stitching
-1. Inspect 3–4 playback frames across the generated `<video>` player (leaving the player open in the Muse tab for the user to watch live).
-2. **Native MP4 Download Note:** Because browser sandbox blocks Muse's `blob:` auto-downloads (`failure: "interrupted"`), have the user click **`... → 儲存`** directly on the Muse video player (both the standalone 10s parts and Muse's auto-stitched `20s` combined cut if offered) to save the native full-resolution MP4s cleanly, then archive approved clips into the project's `refs/` / `output_muse/` folder.
+1. Inspect 4 playback frames across the generated `<video>` player via `read_file` (verifying 16:9 proportions, flat-cel purity, zero character bleed, zero frozen floating debris, and 1:1 draft camera match — leaving the player open in the Muse tab for the user to watch live).
+2. **Native MP4 Download Note:** Because browser sandbox blocks Muse's `blob:` auto-downloads (`failure: "interrupted"`), have the user click **`... → 儲存`** directly on the Muse video player (both the standalone 10s parts and Muse's auto-stitched `15–20s` combined cut if offered) to save the native full-resolution `1280×720` MP4s cleanly, then archive approved clips into the project's `refs/` / `output_muse/` folder.

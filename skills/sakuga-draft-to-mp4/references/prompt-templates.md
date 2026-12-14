@@ -106,21 +106,47 @@ Generate a single full-bleed 16:9 flat-cel keyframe (or 2x2 grid) with NO border
 
 ---
 
-## 6. Path B — Meta Muse AI Native 10-Second Rhythm-Locked Video Template
+## 6. Path B — Meta Muse AI Native 10-Second Strict 1:1 Rotoscope & Flat-Cel Video Template
 
 **MANDATORY ATTACHMENTS IN THE EXACT SAME MUSE MESSAGE (2 files):**
-1. `partX_master_ref.png` — 4-panel Master Character, Continuity & Style Lock Sheet (for Part B+, Panel 1 MUST be the final frame extracted from approved Part A!)
-2. `rhythm_partX.mp4` — Exact 10.0-second original draft MP4 chunk (`480p`, `<1 MB`)
+1. `partX_flatcel_lock.png` — `1920×1080` 4-panel Pure Flat-Cel Master Lock Sheet (Panel 1 = Hero ONLY in pure flat-cel wide 16:9, Panel 2 = Opponent ONLY in pure flat-cel wide 16:9 with ZERO crosshatched manga shading, Panel 3 = Flat color hex swatches & anti-bug rules, Panel 4 = 2×2 raw draft camera frames).
+2. `rhythm_partX_720p.mp4` — Exact `<=10.0s` original draft MP4 chunk encoded at **native square-pixel `1280×720` (`SAR 1:1 / DAR 16:9`, `-crf 27`, `-an`)** — NEVER `480p` non-square SAR!
+
+> **Clean Thread Rule:** If an existing Muse thread has already generated heavily shaded anime/clouds/roof-tiles or invented camera moves, **ALWAYS open a brand-new Muse thread** before sending this prompt.
 
 ```text
-請同時嚴格鎖定這次一起上傳的兩份附件，生成一支 10 秒 16:9 的 2D 日本動畫影片（Part X：第 N～M 幕）：
-- **附件 1「partX_master_ref.png」＝ 100% 強制鎖定角色外觀、連戲與畫風聖經（絕對不可忘記角色長相或跑偏！）**：
-  - 嚴格鎖定角色造型、五官特徵、髮型、服裝配色（明確列出每位角色對應第幾格，嚴禁畫成通用陌生角色）。
-  - 畫風 100% 鎖定「極細劇場版 2D 平塗作畫」：極細深炭灰鋼筆原畫線稿（#1A1C22）、100% 純平塗硬邊色塊（嚴禁 3D 寫實光影或柔焦油畫感）、極深黑虛空背景（#0A0B0E）、所有能量特效採用 2D 幾何作畫語彙（銳利收尖線條＋尖銳三角形＋細小方塊）。
-- **附件 2「rhythm_partX.mp4」＝ 100% 強制鎖定 1:1 節奏、每一秒切點與透視運鏡**：
-  請嚴格按照這支 10 秒原片的時間軸與動作切點執行（如有改色規則，在此明確註明，例如「將原片所有紅布／紅光 100% 替換為金黃閃電色 #F5C228 / #FFE878」）：
-  - **0.0s–X.Xs**：<精確動作、角色對應附件 1 第幾格、鏡頭景別>
-  - **X.Xs–Y.Ys**：<精確轉場、特效幾何語彙與節奏停留>
-  - **Y.Ys–10.0s**：<結尾構圖、透視關係與定格細節>
-請務必同時把附件 1 的人物外觀／極細平塗畫風與附件 2 的 1:1 每一秒節奏死鎖在一起，生成這支 10 秒 16:9 影片！
+STRICT 1:1 VIDEO-TO-VIDEO ROTOSCOPE & PURE FLAT-CEL STYLE TRANSFER — DO NOT INVENT CAMERA MOVES OR REALISTIC SCENERY!
+
+Attach reference #1 (`partX_flatcel_lock.png`) = 100% pure flat-cel character, proportion & graphic style lock sheet.
+Attach reference #2 (`rhythm_partX_720p.mp4`) = LOCKED native 1280x720 square-pixel animatic timing, framing, and camera blueprint.
+
+CRITICAL RULE #1 — ZERO INVENTED CINEMATOGRAPHY (1:1 CAMERA LOCK):
+- Treat `rhythm_partX_720p.mp4` as a LOCKED pixel-accurate rotoscope animatic.
+- DO NOT infer, invent, or redesign ANY camera angle, pan, tilt, orbit, zoom, or extra close-up portrait!
+- Every single cut timestamp, static camera lock, character X/Y screen position, scale, and silhouette MUST copy `rhythm_partX_720p.mp4` 1:1.
+
+CRITICAL RULE #2 — 100% PURE FLAT-CEL GRAPHIC STYLE (Sonny Boy / Ping Pong the Animation):
+- Render ONLY with ultra-fine dark ink outlines (`#1A1C22`) and 100% FLAT SOLID CEL COLOR FILLS matching Panels 1, 2, 3 of `partX_flatcel_lock.png`.
+- STRICTLY FORBIDDEN (ZERO TOLERANCE): NO MAPPA/TV-anime airbrush shading, NO gradients, NO 3D lighting, NO volumetric glow/bloom, NO lens flare, NO clouds, NO textured skies, NO Japanese roof tiles, NO realistic buildings or architectural walls!
+- Keep the draft's EXACT minimalist graphic backgrounds (solid `#0A0B0E` pitch-black void, solid flat `#7A0000`/`#C40000` crimson void/corridor, crisp thin white perspective lines, flat `#242426` dark-grey geometric blocks/floor).
+
+CRITICAL RULE #3 — TRUE 16:9 NATURAL HUMAN PROPORTIONS (NO 4:3 VERTICAL STRETCHING):
+- Render STRICTLY true 16:9 square-pixel anatomy matching Panels 1 & 2: natural broad shoulders, natural head-to-body ratio, ZERO vertical elongation or horizontal squeezing!
+
+CRITICAL RULE #4 — PER-SHOT CHARACTER IDENTITY ISOLATION (ZERO CHARACTER BLEED):
+- Explicitly lock WHO appears in each beat and forbid trait bleeding:
+  - <Hero color marker> = <Hero Name> (Panel 1: exact hair hex, 100% CLEAN outfit with ZERO opponent tattoos/symbols/hair color).
+  - <Opponent color marker> = <Opponent Name> (Panel 2: exact hair/tattoo/outfit hex, ZERO crosshatched shading).
+
+CRITICAL RULE #5 — GROUNDED TERRAIN & KINETIC DEBRIS (ZERO STATIC FLOATING ROCKS):
+- Any dark-grey geometric blocks MUST be SOLID GROUNDED TERRAIN RIDGES anchored cleanly to the bottom of the frame.
+- Empty floors/corridors MUST stay 100% CLEAN with ZERO rocks or debris shards hovering frozen/stationary in mid-air!
+- Impact/shatter shards MUST fly rapidly with sharp flat geometric triangles/polygons/cubes (fast kinetic motion, never frozen in air).
+
+LOCKED 1:1 SHOT-BY-SHOT TIMELINE (MATCH `rhythm_partX_720p.mp4` EXACTLY):
+- 0.00s–X.XXs: [STATIC CAMERA] <Who is ALONE on screen, exact screen X/Y position, flat graphic BG, exact action>
+- X.XXs–Y.YYs: [STATIC CAMERA] <Who is on screen, exact cut & flat geometric VFX>
+- Y.YYs–10.00s: [STATIC CAMERA] <Exact ending composition & continuity anchor for next chunk>
+
+Output: <duration> 16:9 (1280x720) silent 2D pure flat-cel animation video, true 16:9 natural proportions, 1:1 locked to `rhythm_partX_720p.mp4`.
 ```

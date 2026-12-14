@@ -37,7 +37,7 @@ An agentic **Skill + Python pipeline** for turning hand-drawn 2D rough animation
   5. **Closed-Loop Visual QA:** Generates both full-screen and `1:1` side-by-side sync verification MP4s for automated inspection and targeted frame fixes.
   6. **Dual-Path Production Support (Path A vs. Path B — Meta Muse AI Native Video):**
      - **Path A (Gemini / Nano Banana 3 Frame-by-Frame Cel Clean-Up):** Best for 2–6s high-octane action cuts requiring **100% 1:1 physics, pose, and forced-perspective lock**.
-     - **Path B (Meta Muse AI Native 10s Rhythm-Locked Video Pipeline):** Best for 10–20s+ cinematic/atmospheric multi-act sequences — splits drafts into **10.0s lightweight original rhythm MP4 chunks** paired with a **mandatory per-message 4-panel Master Character & Style Lock Sheet** (with approved Part A's final frame carried into Part B's Panel 1 for seamless continuity) + strict second-by-second timeline prompting.
+     - **Path B (Meta Muse AI Native 10s Strict 1:1 Rotoscope & Pure Flat-Cel Video Pipeline):** Best for 10–20s+ cinematic/graphic multi-act sequences — splits drafts into **native square-pixel `1280×720` (`SAR 1:1 / DAR 16:9`) 10.0s rhythm MP4 chunks** (preventing `4:3` vertical character stretching) paired with a **mandatory per-message 4-panel Pure Flat-Cel Master Lock Sheet** (zero shaded manga/anime pollution + 2×2 raw draft camera blueprint), **Clean Thread hygiene**, and **5 strict anti-drift locks**: (1) ZERO invented cinematography / 1:1 static camera lock, (2) 100% flat-cel graphic style (no clouds/roof-tiles/shading/bloom), (3) true 16:9 natural anatomy, (4) per-shot character identity isolation (zero trait bleed), and (5) grounded terrain & kinetic debris (zero frozen floating rocks).
 
 ---
 
