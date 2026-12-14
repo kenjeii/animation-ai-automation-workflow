@@ -2,34 +2,40 @@
 name: sakuga-draft-to-mp4
 description: >-
   Convert a hand-drawn 2D rough animation / sakuga draft MP4 into a finished,
-  rhythm-locked anime MP4 while preserving 100% of the original physics, timing,
-  and camera cuts. Uses frame-by-frame storyboard extraction, pure background-frame
-  detection, 2x2 same-canvas multi-frame cel painting (with sharp tapered VFX
-  rendering, optional overlapping anchor frames, and flat-color BG/FG/VFX layer
-  separation), watertight BFS/chromatic RGBA matting, code-as-timeline compositing
-  with brightness-tiered multi-city backgrounds and procedural battle SFX, and
-  mandatory visual QA loops. Use when the user has a rough animation draft MP4
-  (not static storyboards) and wants to render it into a complete animated MP4
-  without AI video models overwriting their choreography or introducing AI over-shading.
+  rhythm-locked anime MP4 via two distinct production paths: (Path A) Gemini /
+  Nano Banana 3 frame-by-frame cel clean-up (2x2/1x2 painting, 50/50 geometric
+  sakuga VFX, watertight BFS RGBA matting, steady CRF-14 code-as-timeline
+  compositing) for 100% 1:1 physics and forced-perspective lock; or (Path B)
+  Meta Muse AI native video generation using 10-second original rhythm MP4 chunks
+  paired with a mandatory per-message 4-panel Master Character & Style Lock Sheet
+  and last-frame continuity handoff for fluid cinematic multi-act 2D anime videos.
 ---
 
-# Sakuga Draft to MP4 Pipeline
+# Sakuga Draft to MP4 Pipeline (Dual-Path Architecture)
 
-Transform a hand-drawn rough animation draft (`.mp4`) into a polished 2D anime `.mp4` while preserving **100% of the animator's timing, physics arcs, impact frames, and camera cuts**.
+Transform a hand-drawn rough animation draft (`.mp4`) into a polished 2D anime `.mp4` using the production path that best fits the shot:
+
+| Production Path | Engine | Best For | Strength / Tradeoff |
+|---|---|---|---|
+| **Path A — Frame-by-Frame Cel Clean-Up** *(Default for Action / Tight Perspective)* | **Gemini / Nano Banana 3** (`image-generator` or Gemini Web) + Python `-crf 14` Compositor | Short high-octane battle cuts (2–6s), extreme forced perspective, impact frames, strict 1:1 pose/cut fidelity | **100% 1:1 perspective, pose, and timing lock**; zero AI drift. Requires painting keyframes per cut. |
+| **Path B — Muse AI Native Rhythm-Locked Video** *(Adopted for Long Cinematic / Atmospheric Sequences)* | **Meta Muse AI (`https://muse.ai/`)** via built-in browser auto-upload | Longer multi-act cinematic sequences (10–20s+), ultra-fine theatrical linework, flowing robes/hair/smoke/lightning motion | **Native fluid 2D animation motion & theatrical style** in 10s chunks (auto-stitched to 20s+). Slightly looser on extreme forced perspective than Path A; requires user to click `... → 儲存` in browser pane to save native MP4s (sandbox blocks `blob:` auto-downloads). |
 
 > [!IMPORTANT]
-> **Why NOT feed a rough animation directly to Image-to-Video (I2V)?**
-> Single-image I2V models ignore the animator's motion frames and invent their own physics. This workflow locks structure to the original frames via **2×2 same-canvas multi-frame clean-up**, **BG / FG / VFX layer separation**, and **code-as-timeline compositing**.
+> **Why NOT feed a single static image to generic Image-to-Video (I2V)?**
+> Single-image I2V ignores the animator's motion timing and invents its own choreography. **Path A** locks structure frame-by-frame via Gemini/Nano Banana 3 cel clean-up, while **Path B** feeds the actual **10-second original rough draft `.mp4`** + a **4-panel Master Character & Style Lock Sheet** together into **Muse AI** so Muse reads the original cut rhythm directly!
 
 ## Core Art & VFX Rules (Always Apply)
 
 1. **50/50 Balanced VFX Rule & Sakuga Geometric Impact Vocabulary:**
    - Do **not** trace accidental blunt/rounded draft brush tips literally, AND do **not** over-soften VFX into overly tame/polished ribbons.
    - Strike a **50% / 50% compromise**: give **50% weight to the animator's raw hand-drawn draft VFX** (preserving the bold jagged silhouette, chunky directional energy mass, and aggressive sakuga punch) and **50% weight to natural anime sharpening** (hard-edged flat color blocks, razor-sharp tapered leading tips, crisp black ink borders, zero soft blur/glow).
-   - **Signature Sakuga Impact Motifs:** Actively build VFX, shockwaves, and impact frames out of **tapered kinetic ink lines (線條)**, **sharp angular triangular wedges/contours (三角形輪廓)**, and **tiny crisp cubic/rectangular debris & spark blocks (細小的方塊 — Yutapon-style cubes)** rather than soft round particles or airbrush smoke.
+   - **Signature Sakuga Impact Motifs (Art Generation ONLY — NO Fake Compositor Overlays):** Actively build VFX, shockwaves, and impact frames out of **tapered kinetic ink lines (線條)**, **sharp angular triangular wedges/contours (三角形輪廓)**, and **tiny crisp cubic/rectangular debris & spark blocks (細小的方塊 — Yutapon-style cubes)** rather than soft round particles or airbrush smoke — strictly inside the **generated 2D cel artwork**; **NEVER** draw fake programmatic Python/PIL particles, triangles, or squares on top of painted frames during compositing!
    - Keep **character poses, screen positions, camera angles, and timing** 1:1 locked to the draft.
-2. **Flat-Cel Anti-AI-Plastic Discipline:**
-   - Default to crisp black ink outlines + **100% flat solid cel color fills** (*Sonny Boy* / *Ping Pong* / Science SARU aesthetic) — zero soft airbrush gradients, zero glossy 3D shading, zero muddy volumetric smoke.
+2. **Refined Ultra-Fine Theatrical Flat-Cel & Deeper Near-Black Base Discipline:**
+   - Default to **ultra-fine, razor-delicate thin Japanese theatrical anime linework** (fine technical/genga pen lines in subtle dark charcoal `#1A1C22` — avoid thick black comic/marker borders) + **100% flat solid cel color fills** (*Sonny Boy* refined flat-cel aesthetic) — zero soft airbrush gradients, zero glossy 3D shading, zero muddy volumetric smoke.
+   - To keep lines genuinely fine and theatrical: use **`1×2` or `1×1` full-frame** layouts for hero shots/close-ups (instead of squeezing 4 panels into `2×2` where upscaling doubles line thickness), and fade thick rough draft marker lines to ~40% faint grey blueprint opacity in input grids.
+   - Use a **deeper obsidian near-black primary background base (`#0A0B0E` / `#0D0E12`)** so characters, delicate linework, and bright VFX pop with maximum contrast.
+   - **Continuous Dimmed Terrain/City BG Layer:** Whenever a draft contains a pure terrain/city establishing frame (e.g., `f000`), always composite it **darkened (`~25%–38%` brightness)** continuously behind the entire action sequence via watertight RGBA character matting — never show it for just 1 frame and drop it.
 3. **Smart Selective In-Betweening Rule (Long Holds & Missing Transitions):**
    - Animators often use long static holds (e.g., `6–12f+` on one drawing) or sparse jumps in rough drafts to save drawing time.
    - Distinguish **intentional dramatic Ma pauses** (brief 2–4f tension freezes before an impact/detonation — keep crisp & still) from **draft shortcut holds / large pose gaps** that visibly need higher frame rate. When a long hold or large motion gap clearly benefits from extra drawings (coat/hair wind flutter, energy buildup, or a missing transition pose), proactively generate selective in-between keyframes while preserving the exact total shot duration and cut timings.
@@ -41,7 +47,9 @@ Transform a hand-drawn rough animation draft (`.mp4`) into a polished 2D anime `
 - Python 3.10+ with `pillow`, `numpy`, and `imageio-ffmpeg` (bundled `ffmpeg` executable — no separate system install required).
 - An image generation backend for 2×2 cel clean-up: built-in `image-generator`, **Gemini Web (Nano Banana 3)** in a single persistent chat session, or an image API (`google-genai`).
 
-## End-to-End Workflow
+## Path A — End-to-End Workflow (Gemini / Nano Banana 3 Frame-by-Frame Cel Clean-Up)
+
+*(Use Path A when 100% 1:1 perspective, forced perspective, and exact pose/timing lock are top priority.)*
 
 ### Stage 1: Frame-by-Frame Draft Analysis & Pure Background-Frame Detection
 Do **not** rely on 1 fps video sampling — fast sakuga drafts pack 10–20+ cuts and 1-frame impact frames into a few seconds.
@@ -87,10 +95,12 @@ Run [composite_sakuga.py](./scripts/composite_sakuga.py) (or a project-specific 
 
 Key compositing principles:
 - **No Audio / SFX by Default (User Preference):** Do **NOT** synthesize or mux procedural SFX or voiceover by default—export **silent video-only MP4s** directly to save compute and avoid weak procedural audio, unless the user explicitly asks for audio.
-- **On-Twos Cel over On-Ones Camera (`FPS_OUT = 2 × FPS_SRC`):** Every original draft frame maps to 2 output frames so the animator's exact timing is untouched while camera shakes, punch-zooms, and double-beat impact flashes run smoothly at 2× frame rate.
-- **Brightness-Tiered Multi-City Backgrounds + 2.5D Tracking:** Keep establishing city shots at `80%–88%` brightness, darken BG plates to `38%–46%` behind character action so foregrounds pop cleanly, and dip to `20%–26%` during peak clashes/explosions; apply smooth eased 2.5D camera pan/tilt across wide city plates during aerial dodges & zig-zag dashes (`0%` background flicker).
+- **Zero Synthetic Camera Shake / Exaggerated Motion (User Preference):** Keep compositing framing **100% steady and locked (`scale = 1.0`, zero synthetic `shake`, zero exaggerated zoom/pan)** so the user can perform all camera motion cleanly in their own post-production editor (Premiere / AE / DaVinci).
+- **Continuous Dimmed Terrain/City BG Plates:** Paint detected pure terrain/city frames once and composite them darkened (`~25%–38%` brightness) continuously behind the action sequence via watertight RGBA character cels (`0%` background flicker).
 - **Clean Draft VFX Thresholding (When Bridging Unpainted Interstitials):** On dark-grey drafts with brown-red character fills, threshold bright attack rays strictly (`R > 175` and `R - max(G,B) > 95`) so character body fills are never misclassified as slash VFX.
-- **Programmatic Ma Holds & Double-Beat Impact Frames:** Pair `0.12s–0.36s` visual Ma holds with 2-subframe impact frames (`sub_i = 0` pitch-black `#0A0A0C` + crisp bright star/bolts; `sub_i = 1` pale cream `#EFE2A6` inverted flash).
+- **No Fake Programmatic Overlay Particles:** Never draw synthetic PIL/Python particles, speed lines, squares, or triangles over finished cel frames during compositing.
+- **High-Bitrate Crisp Linework Encoding (`-crf 14`):** Always encode MP4 outputs with `output_params=["-crf", "14", "-preset", "slow"]` (never rely on low default bitrates!) and always use native full-resolution image outputs (never upscaled browser screenshots) so ultra-fine theatrical linework stays razor-sharp.
+- **Chunk Long Drafts (> 6s) into Per-Act Clips:** Never try to compress a 15–25s multi-act draft into 3–4 grids at once (which destroys frame rate and motion density). Split long drafts into 2–5s single-act clips first, finish & QA each act 1:1 with full keyframe density, then concatenate.
 
 ### Stage 5: Mandatory Visual Auto-QA Loop
 Never deliver without inspecting the rendered outputs:
@@ -101,3 +111,49 @@ Never deliver without inspecting the rendered outputs:
    - Blunt/blobby VFX shapes that should be sharper and more tapered
    - A/V sync alignment between major slashes/impact frames and SFX waveform spikes
 3. Fix any detected artifact in the script or re-generate only the defective frame/batch, re-run compositing, and re-verify before final delivery.
+
+---
+
+## Path B — End-to-End Workflow (Meta Muse AI Native Video Pipeline)
+
+*(Use Path B when generating fluid, theatrical-linework 2D anime videos directly via **Meta Muse AI (`https://muse.ai/`)** while feeding the original draft MP4's rhythm — strictly distinct from Path A's Gemini image-generation pipeline.)*
+
+### When to Choose Path B vs. Path A
+- Choose **Path B (Muse Video)** for longer cinematic/atmospheric multi-act drafts (`10s–20s+`), flowing transformations (robes, hair, smoke, golden lightning), or when built-in Gemini image quota is cooling down.
+- Do **NOT** use Muse's browser screenshot tool to capture `2×2` image grids for Path A compositing (browser screenshots cap at `1024×576`, reducing each quadrant to `~440×248`!). Use Muse specifically for **character/style concept exploration** OR **Path B native video generation**.
+
+### Stage B1: Draft Analysis & 10-Second Rhythm Chunking
+Muse AI has a **10-second single-clip video generation limit**. Never feed a 20s+ draft into a single 10s generation (Muse will compress and drop entire acts!).
+1. Run `analyze_draft.py` (Stage 1) to map every exact cut timestamp (`0.0s`, `0.7s`, `2.4s`, etc.).
+2. Split the original rough draft MP4 into lightweight **10.0-second rhythm reference MP4s** (`480p`, `~450–800 KB` each, `-an`) aligned cleanly to Act boundaries:
+   ```powershell
+   ffmpeg -y -ss 0 -i draft.mp4 -t 10.0 -vf scale=854:480 -c:v libx264 -crf 23 -pix_fmt yuv420p -an rhythm_partA_0_to_10s.mp4
+   ffmpeg -y -ss 10.53 -i draft.mp4 -t 10.0 -vf scale=854:480 -c:v libx264 -crf 23 -pix_fmt yuv420p -an rhythm_partB_10_to_21s.mp4
+   ```
+
+### Stage B2: Build a Mandatory Per-Message 4-Panel Master Character & Style Lock Sheet
+> [!CAUTION]
+> **CRITICAL MUSE MEMORY RULE:** Muse's video generator **ONLY conditions reliably on files attached inside THAT SPECIFIC MESSAGE** — if you upload ONLY `rhythm_partA.mp4`, Muse will forget your character's face/outfit from earlier turns and drift off-style!
+
+For **EACH** 10-second chunk (`Part A`, `Part B`, ...), assemble **ONE** high-res (`1920×1152`) labeled 4-panel Master Lock Sheet (`partX_master_ref.png`) containing:
+- **For Part A (`partA_master_ref.png`):**
+  1. Official Character Reference Sheet (exact face, hair, stubble, outfit colors)
+  2. Hero Close-Up Style Anchor (e.g., ultra-fine theatrical eye/face reference)
+  3. Primary Environment/Void Anchor (`#0A0B0E` obsidian void + flat-cel framing)
+  4. Key Transformation / Alternate Form Anchor (e.g., Awakened Golden-Lightning Robe form)
+- **For Part B+ (`partB_master_ref.png` — Seamless Cross-Chunk Continuity!):**
+  1. **Final Frame (`ffmpeg -sseof -0.25 -vframes 1`) extracted from the approved Part A native MP4!** *(Locks 100% continuity between Part A and Part B!)*
+  2. VFX / Climax Style Anchor (e.g., geometric golden lightning shatter)
+  3. All Active Character References (Hero + Opponent side-by-side)
+  4. Crucial Forced-Perspective / Staging Blueprint from the original draft
+
+### Stage B3: Browser Auto-Upload & Ultra-Strict Dual-Attachment Prompting
+1. Stage **BOTH** `partX_master_ref.png` AND `rhythm_partX.mp4` into `<Artifact Directory Path>/browser_sandbox/uploads/` (bundling into 2 files minimizes host upload confirmations!).
+2. Drive the open `https://muse.ai/` chat tab via the `browser` subagent (`Model: "flash"`), uploading **BOTH files together in the same message** and using the **Path B Muse Video Prompt Template** in [prompt-templates.md](./references/prompt-templates.md):
+   - Explicitly designate **Attachment 1 = 100% Mandatory Character Appearance & Art Style Lock** (forbidding style drift, 3D shading, or forgotten character traits).
+   - Explicitly designate **Attachment 2 = 100% Mandatory 1:1 Second-by-Second Rhythm, Cut Timing & Camera Perspective Blueprint**, listing exact timestamp beats (`0.0s–0.7s`, `0.7s–2.4s`, ...), color swaps, and forced-perspective staging.
+3. Wait patiently (`60–120s+`) until Muse renders the playable 10s `<video>` player.
+
+### Stage B4: Visual Inspection, Native Saving & Stitching
+1. Inspect 3–4 playback frames across the generated `<video>` player (leaving the player open in the Muse tab for the user to watch live).
+2. **Native MP4 Download Note:** Because browser sandbox blocks Muse's `blob:` auto-downloads (`failure: "interrupted"`), have the user click **`... → 儲存`** directly on the Muse video player (both the standalone 10s parts and Muse's auto-stitched `20s` combined cut if offered) to save the native full-resolution MP4s cleanly, then archive approved clips into the project's `refs/` / `output_muse/` folder.

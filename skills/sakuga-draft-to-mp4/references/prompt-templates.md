@@ -16,8 +16,8 @@ Reference 1 (STYLE PALETTE + CHARACTER BIBLE): <visual_bible_ref.png>
 Reference 2 (EXACT 2x2 POSE & COMPOSITION BLUEPRINT): <batch1.png>
 
 CRITICAL STYLE & VFX RULES:
-- Clean crisp black ink outlines (#0B0C0E) + 100% FLAT SOLID CEL COLOR FILLS (zero soft airbrush gradients, zero 3D shading, zero AI plastic glow).
-- HIGH-CONTRAST NEAR-BLACK CHARCOAL GREY ENVIRONMENT: sky/void in flat near-black dark grey (#141518 / #16181D); ruined architecture/rubble in flat dark slate-charcoal (#26282E / #383B42) so foreground characters and VFX pop sharply.
+- **ULTRA-FINE THEATRICAL LINEWORK:** Ultra-fine, razor-delicate, crisp thin Japanese theatrical anime pen lines (subtle dark charcoal `#1A1C22` fine genga linework — ignore the thick rough marker stroke weight of Reference 2 and DO NOT draw heavy thick black comic borders!) + 100% FLAT SOLID CEL COLOR FILLS (zero soft airbrush gradients, zero 3D shading, zero AI plastic glow).
+- **DEEPER OBSIDIAN NEAR-BLACK ENVIRONMENT:** Primary sky/void in deep obsidian near-black (`#0A0B0E` / `#0D0E12`); ruined architecture/rubble in strictly flat 2-tone dark charcoal blocks (`#1A1C22` / `#2B2E36`) with minimal shading so foreground characters, fine linework, and VFX pop sharply.
 - CHARACTERS: Match each character's exact design, clothing colors, screen placement, scale, and pose 1-to-1 to Reference 2.
 - SHARP TAPERED VFX RULE: Rough draft VFX lines (slashes, lightning, energy bursts) may look blunt or rounded — do NOT trace blunt ends literally; use them strictly for trajectory, timing, and placement, and render razor-sharp, tapered, authentic Japanese anime VFX (vivid flat crimson #C93424, blazing amber-gold #E8A328, pale cream-yellow blast #EFE2A6 / #FFF3C4) with crisp ink borders!
 
@@ -102,4 +102,25 @@ Generate a single full-bleed 16:9 flat-cel keyframe (or 2x2 grid) with NO border
 - Background MUST be 100% UNIFORM FLAT SOLID NEAR-BLACK CHARCOAL GREY (#16181D) across the entire open area (ZERO buildings, ZERO clouds, ZERO gradients) so we can cleanly extract a watertight RGBA character cel via border flood-fill!
 - Render the character(s) and immediate foreground prop (e.g., rooftop ledge) in crisp closed black ink outlines (#0B0C0E) and 100% flat cel fills matching Reference 1.
 - For any VFX sparks/slashes, follow the draft's trajectory and render razor-sharp tapered anime effects (do not copy blunt rough brush ends).
+```
+
+---
+
+## 6. Path B — Meta Muse AI Native 10-Second Rhythm-Locked Video Template
+
+**MANDATORY ATTACHMENTS IN THE EXACT SAME MUSE MESSAGE (2 files):**
+1. `partX_master_ref.png` — 4-panel Master Character, Continuity & Style Lock Sheet (for Part B+, Panel 1 MUST be the final frame extracted from approved Part A!)
+2. `rhythm_partX.mp4` — Exact 10.0-second original draft MP4 chunk (`480p`, `<1 MB`)
+
+```text
+請同時嚴格鎖定這次一起上傳的兩份附件，生成一支 10 秒 16:9 的 2D 日本動畫影片（Part X：第 N～M 幕）：
+- **附件 1「partX_master_ref.png」＝ 100% 強制鎖定角色外觀、連戲與畫風聖經（絕對不可忘記角色長相或跑偏！）**：
+  - 嚴格鎖定角色造型、五官特徵、髮型、服裝配色（明確列出每位角色對應第幾格，嚴禁畫成通用陌生角色）。
+  - 畫風 100% 鎖定「極細劇場版 2D 平塗作畫」：極細深炭灰鋼筆原畫線稿（#1A1C22）、100% 純平塗硬邊色塊（嚴禁 3D 寫實光影或柔焦油畫感）、極深黑虛空背景（#0A0B0E）、所有能量特效採用 2D 幾何作畫語彙（銳利收尖線條＋尖銳三角形＋細小方塊）。
+- **附件 2「rhythm_partX.mp4」＝ 100% 強制鎖定 1:1 節奏、每一秒切點與透視運鏡**：
+  請嚴格按照這支 10 秒原片的時間軸與動作切點執行（如有改色規則，在此明確註明，例如「將原片所有紅布／紅光 100% 替換為金黃閃電色 #F5C228 / #FFE878」）：
+  - **0.0s–X.Xs**：<精確動作、角色對應附件 1 第幾格、鏡頭景別>
+  - **X.Xs–Y.Ys**：<精確轉場、特效幾何語彙與節奏停留>
+  - **Y.Ys–10.0s**：<結尾構圖、透視關係與定格細節>
+請務必同時把附件 1 的人物外觀／極細平塗畫風與附件 2 的 1:1 每一秒節奏死鎖在一起，生成這支 10 秒 16:9 影片！
 ```
